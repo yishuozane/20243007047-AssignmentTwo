@@ -26,6 +26,7 @@
 
         <Button
             android:id="@+id/btn_play"
+            android:onClick="onClickPlay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Play Game"
@@ -46,6 +47,7 @@
 
         <Button
             android:id="@+id/btn_leaderboard"
+            android:onClick="onClickLeaderboard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Leaderboard"
