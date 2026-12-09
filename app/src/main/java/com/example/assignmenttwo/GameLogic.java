@@ -49,10 +49,15 @@ public class GameLogic {
         random = new Random();
         moles = new ArrayList<>();
 
-        // Create one Mole object for each image view.
+        // Create mole objects and register click listeners.
         for (int i = 0; i < moleViews.size(); i++) {
             Mole mole = new Mole(i, moleViews.get(i));
             moles.add(mole);
+
+            final int index = i;
+
+            moleViews.get(i).setOnClickListener(
+                    v -> onMoleClick(index));
         }
     }
 
@@ -162,6 +167,24 @@ public class GameLogic {
         if (currentMoleIndex >= 0) {
             moles.get(currentMoleIndex).setVisible(false);
             currentMoleIndex = -1;
+        }
+    }
+
+    /**
+     * Awards one point when a visible mole is successfully hit.
+     * Hiding the mole prevents repeated scoring.
+     */
+    public void onMoleClick(int index) {
+        if (!isGameRunning) {
+            return;
+        }
+
+        if (index == currentMoleIndex
+                && moles.get(index).isVisible()) {
+
+            currentScore++;
+            updateScoreText();
+            hideMole();
         }
     }
 
